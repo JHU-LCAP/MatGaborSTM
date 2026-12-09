@@ -4,7 +4,7 @@
 % Author: Huet, M.-Ph., & Elhilali, M.
 % Email:  mphuet@jhu.edu
 % Date:   2025-07-16
-% Update: 2026-04-25
+% Update: 2026-12-08
 %
 % Description:
 % This script computes the MPS from an acoustic waveform or the MRF from a 
@@ -12,12 +12,24 @@
 %
 % If you use this code, please cite the following paper:
 %
-% Huet, M.-P., & Elhilali, M. (2025). 
-% The shape of attention: How cognitive goals sculpt cortical representation of speech.
-% bioRxiv. https://doi.org/10.1101/2025.05.22.655464
+% Huet, MP., Elhilali, M. 
+% "The shape of attention reflects flexible filtering of natural speech modulations." 
+% Commun Biol 9, 1107 (2026). https://doi.org/10.1038/s42003-026-10265-1
+
 % =========================================================================
 
 clear; close all; clc;
+
+%% 0. Check dependencies
+
+% Check whether the Auditory Modeling Toolbox (AMT) is available
+if exist('amt_start', 'file') ~= 2
+    error(['Auditory Modeling Toolbox (AMT) not found in the MATLAB path. ' ...
+           'Please install AMT and run amt_start before running this script. ' ...
+           'AMT is available at https://amtoolbox.org/']);
+end
+
+
 %% 1. Parameters
 
 % SPECTROGRAM
@@ -36,7 +48,7 @@ STEP_SCALE = 0.25;
 
 %% 2. Load audio
 
-audio_file = 'example/audio.wav';
+audio_file = 'examples/audio.wav';
 
 [x, fs] = audioread(audio_file);
 x = mean(x, 2);                         % Mono mix
